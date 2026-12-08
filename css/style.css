@@ -193,6 +193,44 @@ body {
   padding-left: 20px;
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #e5e7eb;
+  object-fit: cover;
+}
+
+.project-card-content {
+  padding: 22px;
+}
+
+.project-card h2 {
+  margin: 0 0 10px;
+  color: #111827;
+  font-size: 1.2rem;
+}
+
+.project-card p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.7;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
@@ -267,6 +305,10 @@ body {
 
   .page-heading {
     margin-bottom: 24px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
   }
 
   .site-footer {
