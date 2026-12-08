@@ -5,8 +5,8 @@ A simple personal portfolio website for SITE 1101 at ADA University. It introduc
 ## Pages
 
 - **Home** (`index.html`) — A short introduction and profile photo.
-- **About** (`about.html`) — Background, skills and qualifications, and activities outside the course. Bracketed text is a placeholder to replace with personal details.
-- **Projects** (`projects.html`) — Cards for Project 1, Hour of Code, and Robotics, with short descriptions to customize.
+- **About** (`about.html`) — Nihad’s mathematics studies, developing computing skills, and interest in campus and extracurricular activities.
+- **Projects** (`projects.html`) — Descriptions of Project 1, Hour of Code, and Robotics from SITE 1101.
 
 All pages share a responsive navigation bar and footer. The mobile navigation menu is controlled by `js/main.js`, and the shared layout and page styles are in `css/style.css`.
 
