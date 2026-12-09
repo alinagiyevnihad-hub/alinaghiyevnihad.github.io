@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Dodge | Arcade</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="index.html">Nihad Alinaghiyev</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span>Menu</span>
+        <span class="menu-icon" aria-hidden="true">&#9776;</span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-content arcade-page">
+    <section class="arcade-game" aria-labelledby="game-title">
+      <header class="arcade-heading">
+        <p class="eyebrow">Arcade</p>
+        <h1 id="game-title">Pixel Dodge</h1>
+        <p>Collect the energy orbs. Dodge the falling blocks.</p>
+      </header>
+
+      <div class="game-hud" aria-label="Game score">
+        <div class="game-hud-item">
+          <span>Score</span>
+          <strong data-game-score>0</strong>
+        </div>
+        <div class="game-hud-item">
+          <span>Best Score</span>
+          <strong data-game-best>0</strong>
+        </div>
+      </div>
+
+      <div class="game-stage">
+        <canvas
+          class="game-canvas"
+          width="480"
+          height="560"
+          tabindex="0"
+          aria-label="Pixel Dodge game. Use the left and right arrow keys or A and D to move."
+          aria-describedby="game-instructions"
+          data-game-canvas
+        >Use the on-screen controls or keyboard to play Pixel Dodge.</canvas>
+        <section class="game-over" aria-labelledby="game-over-title" data-game-over hidden>
+          <h2 id="game-over-title">Game Over</h2>
+          <p>Final score: <strong data-final-score>0</strong></p>
+          <button class="game-button game-restart" type="button" data-game-restart>Restart</button>
+        </section>
+      </div>
+
+      <div class="game-controls" aria-label="Touch controls">
+        <button class="game-button game-control" type="button" aria-label="Move left" data-game-direction="left">&larr;</button>
+        <button class="game-button game-control" type="button" aria-label="Move right" data-game-direction="right">&rarr;</button>
+      </div>
+
+      <p class="game-instructions" id="game-instructions">Move with the left/right arrow keys or A/D. On touch screens, press and hold the arrow buttons. Collect blue orbs for points and avoid the orange blocks.</p>
+      <p class="visually-hidden" data-game-status aria-live="polite">Game started. Score: 0.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Nihad Alinaghiyev</span>
+    <a class="github-link" href="https://github.com/alinagiyevnihad-hub/alinaghiyevnihad.github.io" aria-label="Visit the GitHub repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.47-.28-5.06-1.24-5.06-5.5 0-1.21.43-2.2 1.15-2.97-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.13a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.13 3.05-1.13.61 1.53.23 2.66.11 2.94.72.77 1.15 1.76 1.15 2.97 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+      </svg>
+      <span>GitHub</span>
+    </a>
+  </footer>
+</body>
+</html>

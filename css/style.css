@@ -89,6 +89,8 @@ body {
 .site-brand:focus-visible,
 .nav-links a:focus-visible,
 .text-link:focus-visible,
+.game-button:focus-visible,
+.game-canvas:focus-visible,
 .github-link:focus-visible {
   outline: 3px solid #0284c7;
   outline-offset: 3px;
@@ -222,6 +224,171 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.arcade-page {
+  max-width: 760px;
+}
+
+.arcade-game {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.arcade-heading {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.arcade-heading h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  letter-spacing: -0.04em;
+}
+
+.arcade-heading > p:last-child {
+  margin: 0;
+  color: #4b5563;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.game-hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 auto 12px;
+}
+
+.game-hud-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgb(14 165 233 / 24%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 6px 18px rgb(2 132 199 / 9%);
+}
+
+.game-hud-item span {
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.game-hud-item strong {
+  color: #075985;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #0284c7;
+  border-radius: 14px;
+  background: #071326;
+  box-shadow: 0 12px 30px rgb(2 132 199 / 18%);
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+
+.game-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  color: #f8fafc;
+  background: rgb(7 19 38 / 90%);
+  text-align: center;
+}
+
+.game-over[hidden] {
+  display: none;
+}
+
+.game-over h2 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+}
+
+.game-over p {
+  margin: 0 0 8px;
+  color: #cbd5e1;
+  font-size: 1.1rem;
+}
+
+.game-over p strong {
+  color: #7dd3fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-button {
+  border: 1px solid #0284c7;
+  border-radius: 9px;
+  color: #075985;
+  background: #e0f7fa;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-button:hover {
+  background: #bae6fd;
+}
+
+.game-restart {
+  min-width: 140px;
+  padding: 12px 18px;
+}
+
+.game-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.game-control {
+  width: 50%;
+  min-height: 56px;
+  font-size: 1.6rem;
+  line-height: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-instructions {
+  max-width: 480px;
+  margin: 14px auto 0;
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .project-grid {
