@@ -2,7 +2,10 @@
   color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
   color: #1f2937;
-  background: #f8fafc;
+  background:
+    radial-gradient(ellipse at 14% 0%, rgb(255 255 255 / 72%), transparent 38%),
+    linear-gradient(135deg, #e0f7fa 0%, #bae6fd 52%, #7dd3fc 100%);
+  background-attachment: fixed;
 }
 
 * {
@@ -17,8 +20,9 @@ body {
 }
 
 .site-header {
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid rgb(14 165 233 / 20%);
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(14px);
 }
 
 .site-nav {
@@ -59,8 +63,8 @@ body {
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: #075985;
+  background: #e0f7fa;
 }
 
 .menu-toggle {
@@ -68,12 +72,26 @@ body {
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #7dd3fc;
   border-radius: 6px;
   color: inherit;
-  background: #fff;
+  background: #f0fdff;
   font: inherit;
   cursor: pointer;
+}
+
+.menu-toggle:hover {
+  border-color: #0284c7;
+  background: #e0f7fa;
+}
+
+.menu-toggle:focus-visible,
+.site-brand:focus-visible,
+.nav-links a:focus-visible,
+.text-link:focus-visible,
+.github-link:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
 }
 
 .page-content {
@@ -114,7 +132,7 @@ body {
 
 .eyebrow {
   margin: 0 0 12px;
-  color: #1d4ed8;
+  color: #075985;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -126,7 +144,7 @@ body {
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  color: #1d4ed8;
+  color: #075985;
   font-weight: 700;
   text-decoration: none;
 }
@@ -144,8 +162,10 @@ body {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
+  border: 1px solid rgb(14 165 233 / 28%);
   border-radius: 14px;
-  background: #e5e7eb;
+  background: #bae6fd;
+  box-shadow: 0 12px 30px rgb(2 132 199 / 14%);
   object-fit: cover;
 }
 
@@ -175,10 +195,10 @@ body {
   flex-direction: column;
   align-items: flex-start;
   padding: 24px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgb(14 165 233 / 24%);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 8px 24px rgb(2 132 199 / 10%);
 }
 
 .about-section h2 {
@@ -212,7 +232,7 @@ body {
   align-items: baseline;
   gap: 4px;
   margin-top: 8px;
-  color: #1d4ed8;
+  color: #0369a1;
   font-size: 1.8rem;
   letter-spacing: -0.04em;
 }
@@ -239,16 +259,17 @@ body {
 
 .project-card {
   overflow: hidden;
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgb(14 165 233 / 24%);
   border-radius: 12px;
-  background: #fff;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 8px 24px rgb(2 132 199 / 10%);
 }
 
 .project-image {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background: #e5e7eb;
+  background: #bae6fd;
   object-fit: cover;
 }
 
@@ -274,9 +295,10 @@ body {
   justify-content: space-between;
   gap: 16px;
   padding: 20px max(24px, calc((100% - 1052px) / 2));
-  border-top: 1px solid #e5e7eb;
-  color: #4b5563;
-  background: #fff;
+  border-top: 1px solid rgb(14 165 233 / 20%);
+  color: #334155;
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(14px);
 }
 
 .github-link {
@@ -288,7 +310,7 @@ body {
 }
 
 .github-link:hover {
-  color: #1d4ed8;
+  color: #075985;
 }
 
 .github-link svg {
