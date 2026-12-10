@@ -109,8 +109,31 @@ body {
 }
 
 .home-intro {
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 72px);
+  max-width: 860px;
   margin: 24px auto;
+}
+
+.home-portrait {
+  width: min(100%, 340px);
+  justify-self: center;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgb(14 165 233 / 24%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 12px 30px rgb(2 132 199 / 14%);
+}
+
+.home-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  object-fit: cover;
 }
 
 .home-copy h1,
@@ -495,6 +518,25 @@ body {
 
   .page-heading {
     margin-bottom: 24px;
+  }
+
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin: 8px auto;
+  }
+
+  .home-portrait {
+    width: min(72vw, 280px);
+  }
+
+  .home-copy {
+    text-align: center;
+  }
+
+  .home-copy > p:not(.eyebrow) {
+    margin-right: auto;
+    margin-left: auto;
   }
 
   .about-sections {
