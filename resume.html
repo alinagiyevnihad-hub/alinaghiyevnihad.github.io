@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Dodge | Arcade</title>
+  <title>Resume | Nihad Alinaghiyev</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -24,8 +24,10 @@
     </nav>
   </header>
 
-  <main class="page-content arcade-page">
-    <section class="arcade-game" aria-labelledby="game-title">
+  <main class="page-content resume-page">
+    <a class="resume-skip" href="#resume">Skip to Resume <span aria-hidden="true">&darr;</span></a>
+
+    <section class="arcade-game resume-game" aria-labelledby="game-title">
       <header class="arcade-heading">
         <p class="eyebrow">Arcade</p>
         <h1 id="game-title">Pixel Dodge</h1>
@@ -49,25 +51,87 @@
           width="480"
           height="560"
           tabindex="0"
-          aria-label="Pixel Dodge game. Use the left and right arrow keys or A and D to move."
+          aria-label="Pixel Dodge game. Use W, A, S, D or the arrow keys to move."
           aria-describedby="game-instructions"
           data-game-canvas
         >Use the on-screen controls or keyboard to play Pixel Dodge.</canvas>
         <section class="game-over" aria-labelledby="game-over-title" data-game-over hidden>
           <h2 id="game-over-title">Game Over</h2>
           <p>Final score: <strong data-final-score>0</strong></p>
-          <button class="game-button game-restart" type="button" data-game-restart>Restart</button>
         </section>
       </div>
 
       <div class="game-controls" aria-label="Touch controls">
+        <button class="game-button game-control" type="button" aria-label="Move up" data-game-direction="up">&uarr;</button>
         <button class="game-button game-control" type="button" aria-label="Move left" data-game-direction="left">&larr;</button>
+        <button class="game-button game-control" type="button" aria-label="Move down" data-game-direction="down">&darr;</button>
         <button class="game-button game-control" type="button" aria-label="Move right" data-game-direction="right">&rarr;</button>
       </div>
 
-      <p class="game-instructions" id="game-instructions">Move with the left/right arrow keys or A/D. On touch screens, press and hold the arrow buttons. Collect blue orbs for points and avoid the orange blocks.</p>
+      <div class="game-actions">
+        <p class="game-instructions" id="game-instructions">Use W A S D to move. Arrow keys also work.</p>
+        <button class="game-button game-restart" type="button" data-game-restart>Restart</button>
+      </div>
       <p class="visually-hidden" data-game-status aria-live="polite">Game started. Score: 0.</p>
     </section>
+
+    <article class="resume-document" id="resume" tabindex="-1" aria-labelledby="resume-title">
+      <header class="resume-header">
+        <p class="resume-kicker">Curriculum Vitae</p>
+        <h2 id="resume-title">Resume</h2>
+      </header>
+
+      <div class="resume-grid">
+        <section class="resume-section">
+          <h3>Profile</h3>
+          <p>Nihad Alinaghiyev, 18</p>
+          <p>Sumgayit, Azerbaijan</p>
+        </section>
+
+        <section class="resume-section">
+          <h3>Education</h3>
+          <p>Mathematics student at ADA University</p>
+          <p>Admission score: 661.5/700</p>
+        </section>
+
+        <section class="resume-section">
+          <h3>Projects</h3>
+          <ul>
+            <li>NOT/AND/OR Logic Gates</li>
+            <li>Hour of Code</li>
+            <li>Robotics</li>
+          </ul>
+        </section>
+
+        <section class="resume-section">
+          <h3>Skills</h3>
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Excel</li>
+            <li>Computer Systems &amp; Networking</li>
+          </ul>
+        </section>
+
+        <section class="resume-section">
+          <h3>Languages</h3>
+          <ul>
+            <li>Azerbaijani — Native</li>
+            <li>Turkish — C1</li>
+            <li>English — B2</li>
+            <li>Russian — A2</li>
+          </ul>
+        </section>
+
+        <section class="resume-section">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="https://github.com/alinagiyevnihad-hub">GitHub</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
   </main>
 
   <footer class="site-footer">

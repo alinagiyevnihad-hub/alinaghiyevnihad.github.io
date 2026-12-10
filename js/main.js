@@ -16,6 +16,18 @@ if (menuToggle && navigationLinks) {
   });
 }
 
+const resumeLink = document.querySelector(".resume-skip");
+const resumeDocument = document.querySelector("#resume");
+
+if (resumeLink instanceof HTMLAnchorElement && resumeDocument instanceof HTMLElement) {
+  resumeLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    resumeDocument.scrollIntoView({ behavior, block: "start" });
+    resumeDocument.focus({ preventScroll: true });
+  });
+}
+
 const gameCanvas = document.querySelector("[data-game-canvas]");
 
 if (gameCanvas instanceof HTMLCanvasElement) {
@@ -37,7 +49,17 @@ if (gameCanvas instanceof HTMLCanvasElement) {
       height: 28,
       speed: 340
     };
-    const directions = { left: false, right: false };
+    const directions = { up: false, down: false, left: false, right: false };
+    const movementKeys = {
+      w: "up",
+      arrowup: "up",
+      s: "down",
+      arrowdown: "down",
+      a: "left",
+      arrowleft: "left",
+      d: "right",
+      arrowright: "right"
+    };
     const backgroundStars = Array.from({ length: 42 }, () => ({
       x: Math.random() * gameWidth,
       y: Math.random() * gameHeight,
@@ -51,8 +73,15 @@ if (gameCanvas instanceof HTMLCanvasElement) {
     let spawnTimer = 0;
     let previousFrame = 0;
     let gameOver = false;
+    let animationFrameId = 0;
 
     bestLabel.textContent = String(bestScore);
+
+    const clearDirections = () => {
+      Object.keys(directions).forEach((direction) => {
+        directions[direction] = false;
+      });
+    };
 
     const draw = () => {
       gameContext.fillStyle = "#071326";
@@ -109,8 +138,7 @@ if (gameCanvas instanceof HTMLCanvasElement) {
 
     const endGame = () => {
       gameOver = true;
-      directions.left = false;
-      directions.right = false;
+      clearDirections();
 
       updateScore();
       finalScoreLabel.textContent = String(score);
@@ -158,7 +186,16 @@ if (gameCanvas instanceof HTMLCanvasElement) {
         player.x += player.speed * delta;
       }
 
+      if (directions.up) {
+        player.y -= player.speed * delta;
+      }
+
+      if (directions.down) {
+        player.y += player.speed * delta;
+      }
+
       player.x = Math.max(0, Math.min(gameWidth - player.width, player.x));
+      player.y = Math.max(0, Math.min(gameHeight - player.height, player.y));
 
       for (let index = entities.length - 1; index >= 0; index -= 1) {
         const entity = entities[index];
@@ -200,6 +237,8 @@ if (gameCanvas instanceof HTMLCanvasElement) {
     };
 
     const gameLoop = (timestamp) => {
+      animationFrameId = 0;
+
       if (gameOver) {
         return;
       }
@@ -210,61 +249,70 @@ if (gameCanvas instanceof HTMLCanvasElement) {
       draw();
 
       if (!gameOver) {
-        window.requestAnimationFrame(gameLoop);
+        animationFrameId = window.requestAnimationFrame(gameLoop);
       }
     };
 
     const restartGame = () => {
+      if (animationFrameId !== 0) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+
       score = 0;
       elapsed = 0;
       spawnTimer = 0;
       previousFrame = 0;
       entities = [];
       player.x = (gameWidth - player.width) / 2;
-      directions.left = false;
-      directions.right = false;
+      player.y = gameHeight - 54;
+      clearDirections();
       gameOver = false;
       gameOverPanel.hidden = true;
       gameStatus.textContent = "Game restarted. Score: 0.";
       updateScore();
       draw();
       gameCanvas.focus();
-      window.requestAnimationFrame(gameLoop);
+      animationFrameId = window.requestAnimationFrame(gameLoop);
     };
 
     window.addEventListener("keydown", (event) => {
       const key = event.key.toLowerCase();
-      const direction = key === "arrowleft" || key === "a"
-        ? "left"
-        : key === "arrowright" || key === "d"
-          ? "right"
-          : null;
+      const direction = movementKeys[key];
 
-      if (direction && !gameOver) {
-        event.preventDefault();
+      if (direction) {
+        if (!gameOver) {
+          event.preventDefault();
+        }
+
+        if (gameOver) {
+          return;
+        }
+
         directions[direction] = true;
       }
     });
 
     window.addEventListener("keyup", (event) => {
-      const key = event.key.toLowerCase();
+      const direction = movementKeys[event.key.toLowerCase()];
 
-      if (key === "arrowleft" || key === "a") {
-        directions.left = false;
-      } else if (key === "arrowright" || key === "d") {
-        directions.right = false;
+      if (direction) {
+        event.preventDefault();
+        directions[direction] = false;
       }
     });
 
     window.addEventListener("blur", () => {
-      directions.left = false;
-      directions.right = false;
+      clearDirections();
     });
 
     document.querySelectorAll("[data-game-direction]").forEach((button) => {
       const direction = button.dataset.gameDirection;
 
       button.addEventListener("pointerdown", (event) => {
+        if (!direction || !(direction in directions) || gameOver) {
+          return;
+        }
+
         event.preventDefault();
         directions[direction] = true;
         button.setPointerCapture(event.pointerId);
@@ -272,14 +320,16 @@ if (gameCanvas instanceof HTMLCanvasElement) {
 
       ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
         button.addEventListener(eventName, () => {
-          directions[direction] = false;
+          if (direction && direction in directions) {
+            directions[direction] = false;
+          }
         });
       });
     });
 
     restartButton.addEventListener("click", restartGame);
     draw();
-    window.requestAnimationFrame(gameLoop);
+    animationFrameId = window.requestAnimationFrame(gameLoop);
   } else {
     gameStatus.textContent = "This browser does not support the canvas needed to play Pixel Dodge.";
   }
