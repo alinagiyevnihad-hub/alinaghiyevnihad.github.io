@@ -30,18 +30,30 @@
     <section class="arcade-game resume-game" aria-labelledby="game-title">
       <header class="arcade-heading">
         <p class="eyebrow">Arcade</p>
-        <h1 id="game-title">Pixel Dodge</h1>
-        <p>Collect the energy orbs. Dodge the falling blocks.</p>
+        <h1 id="game-title">Neon Maze</h1>
+        <p>Explore the arena, collect every glowing node, and evade the patrolling drones.</p>
       </header>
 
-      <div class="game-hud" aria-label="Game score">
+      <div class="game-hud" aria-label="Game status">
         <div class="game-hud-item">
           <span>Score</span>
           <strong data-game-score>0</strong>
         </div>
         <div class="game-hud-item">
-          <span>Best Score</span>
+          <span>Best</span>
           <strong data-game-best>0</strong>
+        </div>
+        <div class="game-hud-item">
+          <span>Level</span>
+          <strong data-game-level>1</strong>
+        </div>
+        <div class="game-hud-item">
+          <span>Lives</span>
+          <strong class="game-lives" data-game-lives aria-label="3 lives">♥ ♥ ♥</strong>
+        </div>
+        <div class="game-hud-item game-hud-nodes">
+          <span>Nodes</span>
+          <strong data-game-nodes>7</strong>
         </div>
       </div>
 
@@ -49,15 +61,17 @@
         <canvas
           class="game-canvas"
           width="480"
-          height="560"
+          height="540"
           tabindex="0"
-          aria-label="Pixel Dodge game. Use W, A, S, D or the arrow keys to move."
+          aria-label="Neon Maze game. Navigate the corridors with W, A, S, D or the arrow keys and avoid the drones."
           aria-describedby="game-instructions"
           data-game-canvas
-        >Use the on-screen controls or keyboard to play Pixel Dodge.</canvas>
+        >Use the on-screen controls or keyboard to play Neon Maze.</canvas>
         <section class="game-over" aria-labelledby="game-over-title" data-game-over hidden>
           <h2 id="game-over-title">Game Over</h2>
           <p>Final score: <strong data-final-score>0</strong></p>
+          <p>Level reached: <strong data-final-level>1</strong></p>
+          <button class="game-button game-restart" type="button" data-game-restart>Play Again</button>
         </section>
       </div>
 
@@ -69,9 +83,14 @@
       </div>
 
       <div class="game-actions">
-        <p class="game-instructions" id="game-instructions">Use W A S D to move. Arrow keys also work.</p>
-        <button class="game-button game-restart" type="button" data-game-restart>Restart</button>
+        <p class="game-instructions" id="game-instructions">Use W A S D to move. Arrow keys also work. Collect every glowing node; EMP orbs stun drones and speed orbs boost your escape.</p>
+        <div class="game-action-buttons">
+          <button class="game-button" type="button" data-game-pause aria-pressed="false">Pause</button>
+          <button class="game-button" type="button" data-game-sound aria-pressed="false">Mute Sound</button>
+          <button class="game-button game-restart" type="button" data-game-restart>Restart</button>
+        </div>
       </div>
+      <p class="game-power-status" data-game-power-status aria-live="polite">No active power-up</p>
       <p class="visually-hidden" data-game-status aria-live="polite">Game started. Score: 0.</p>
     </section>
 

@@ -396,9 +396,14 @@ body {
 
 .game-hud {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 0 auto 12px;
+}
+
+.game-hud-nodes {
+  grid-column: 2 / span 2;
+  justify-content: center;
 }
 
 .game-hud-item {
@@ -423,6 +428,13 @@ body {
   color: #075985;
   font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
+}
+
+.game-hud-item .game-lives {
+  color: #e11d48;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .game-stage {
@@ -497,18 +509,39 @@ body {
 
 .game-controls {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 56px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  justify-content: center;
   gap: 8px;
   margin-top: 12px;
 }
 
 .game-control {
+  width: 56px;
   min-height: 56px;
   font-size: 1.6rem;
   line-height: 1;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.game-control[data-game-direction="up"] {
+  grid-area: up;
+}
+
+.game-control[data-game-direction="left"] {
+  grid-area: left;
+}
+
+.game-control[data-game-direction="down"] {
+  grid-area: down;
+}
+
+.game-control[data-game-direction="right"] {
+  grid-area: right;
 }
 
 .game-instructions {
@@ -520,10 +553,33 @@ body {
 
 .game-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 16px;
   margin-top: 14px;
+}
+
+.game-instructions {
+  text-align: center;
+}
+
+.game-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.game-action-buttons .game-button {
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+.game-power-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  color: #075985;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .visually-hidden {
@@ -668,13 +724,20 @@ body {
     margin-top: 32px;
   }
 
-  .game-actions {
-    align-items: stretch;
-    flex-direction: column;
+  .game-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .game-restart {
-    width: 100%;
+  .game-hud-nodes {
+    grid-column: 1 / -1;
+  }
+
+  .game-action-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-action-buttons .game-restart {
+    grid-column: 1 / -1;
   }
 
   .home-intro {
